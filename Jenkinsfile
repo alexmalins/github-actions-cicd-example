@@ -6,7 +6,13 @@ pipeline {
         jdk 'JDK 17'
     }
 
-    stages {
+   stage('Build') {
+    steps {
+        echo 'Building application...'
+        bat 'npm --version'
+        bat 'npm install'
+    }
+}
 
         stage('Checkout') {
             steps {
@@ -17,18 +23,30 @@ pipeline {
 
         stage('Build') {
             steps {
+ test-ci
+
+                echo 'Building application...'
+  main
                 bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
+ test-ci
+
+                echo 'Running Unit Tests...'
+ main
                 bat 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
+ test-ci
+
+                echo 'Packaging application...'
+ main
                 bat 'mvn package'
             }
         }
