@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven 3.9'     // Must match Jenkins Global Tool name
-        jdk 'JDK 17'          // Must match Jenkins Global Tool name
+        maven 'Maven 3.9'
+        jdk 'JDK 17'
     }
 
     stages {
@@ -17,32 +17,20 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building application...'
-                sh 'mvn clean compile'
+                bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running Unit Tests...'
-                sh 'mvn test'
+                bat 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                echo 'Packaging application...'
-                sh 'mvn package'
+                bat 'mvn package'
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'Pipeline executed successfully!'
-        }
-        failure {
-            echo 'Pipeline failed!'
         }
     }
 }
