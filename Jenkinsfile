@@ -6,7 +6,13 @@ pipeline {
         jdk 'JDK 17'          // Must match Jenkins Global Tool name
     }
 
-    stages {
+   stage('Build') {
+    steps {
+        echo 'Building application...'
+        bat 'npm --version'
+        bat 'npm install'
+    }
+}
 
         stage('Checkout') {
             steps {
