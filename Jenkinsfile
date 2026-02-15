@@ -2,35 +2,35 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven 3.9'
-        jdk 'JDK 17'
+        nodejs 'NodeJS-20'
     }
 
     stages {
-
         stage('Checkout') {
             steps {
-                echo 'Checking out source code from GitHub...'
                 checkout scm
             }
         }
 
-        stage('Build') {
+        stage('Install Dependencies') {
             steps {
-                bat 'mvn clean compile'
+                bat 'npm ci'
             }
         }
 
-        stage('Test') {
+        stage('Run Tests') {
             steps {
-                bat 'mvn test'
+                bat 'npm test'
             }
         }
+    }
 
-        stage('Package') {
-            steps {
-                bat 'mvn package'
-            }
+    post {
+        success {
+            echo 'Node.js CI pipeline executed successfully'
+        }
+        failure {
+            echo 'Pipeline failed'
         }
     }
 }
