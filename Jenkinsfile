@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven_3.9'
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -10,7 +14,6 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'mvn -version'
                 bat 'mvn clean compile'
             }
         }
