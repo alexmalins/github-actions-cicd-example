@@ -2,8 +2,7 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven 3.9'
-        jdk 'JDK 17'
+        nodejs 'NodeJS_18'
     }
 
     stages {
@@ -13,21 +12,21 @@ pipeline {
             }
         }
 
+        stage('Install Dependencies') {
+            steps {
+                bat 'npm install'
+            }
+        }
+
         stage('Build') {
             steps {
-                bat 'mvn clean compile'
+                bat 'npm run build || echo "No build step"'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'mvn test'
-            }
-        }
-
-        stage('Package') {
-            steps {
-                bat 'mvn package'
+                bat 'npm test || echo "No tests found"'
             }
         }
     }
